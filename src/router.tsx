@@ -1,20 +1,10 @@
 import { createRootRoute, createRoute, createRouter, Outlet } from '@tanstack/react-router'
-import { ROUTES, SEARCH_KEYS } from './constants/routes'
-import { photos } from './data/photos'
+import { ROUTES } from './constants/routes'
 import About from './pages/About'
-import Homepage from './pages/Homepage'
-
-export function validatePhotoSearch(search: Record<string, unknown>): { [SEARCH_KEYS.photo]?: number } {
-  const i = Number(search[SEARCH_KEYS.photo])
-  return { [SEARCH_KEYS.photo]: Number.isInteger(i) && i >= 0 && i < photos.length ? i : undefined }
-}
+import Film from './pages/Film'
 
 const rootRoute = createRootRoute({ component: Outlet })
-const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: ROUTES.home,
-  component: Homepage,
-  // ?photo=<index> opens the lightbox; anything invalid is ignored.
-  validateSearch: validatePhotoSearch,
-})
+const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: ROUTES.home, component: Film })
 const aboutRoute = createRoute({ getParentRoute: () => rootRoute, path: ROUTES.about, component: About })
 
 export const router = createRouter({

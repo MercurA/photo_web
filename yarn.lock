@@ -1216,7 +1216,6 @@ __metadata:
     globals: "npm:^17.14.0"
     husky: "npm:^9.1.7"
     jsdom: "npm:^31.0.1"
-    lenis: "npm:^1.3.29"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     tailwindcss: "npm:^4.3.5"
@@ -2006,24 +2005,6 @@ __metadata:
   dependencies:
     "@keyv/serialize": "npm:^1.1.1"
   checksum: 10c0/c3ea795b6e03593ca57c8f70928a69bad14c13389a7fb75649a115ff55615244b04d8902798d841c17f0bb4a8a8866c97133b543b93f151b440170bba09176db
-  languageName: node
-  linkType: hard
-
-"lenis@npm:^1.3.29":
-  version: 1.3.29
-  resolution: "lenis@npm:1.3.29"
-  peerDependencies:
-    "@nuxt/kit": ">=3.0.0"
-    react: ">=17.0.0"
-    vue: ">=3.0.0"
-  peerDependenciesMeta:
-    "@nuxt/kit":
-      optional: true
-    react:
-      optional: true
-    vue:
-      optional: true
-  checksum: 10c0/eb41dd3de29ee481300e027c091ed4dfa893236dc767ae54ba872ea619d0827cd16ba504e478d99d6920079c424725ff0858ed59ddac093fbaf0c0493dbd60a2
   languageName: node
   linkType: hard
 
