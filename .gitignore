@@ -24,6 +24,7 @@ dist-ssr
 *.sw?
 CLAUDE.md
 Plan.md
+/docs
 
 # Yarn 4 (node-modules linker)
 .yarn/*
