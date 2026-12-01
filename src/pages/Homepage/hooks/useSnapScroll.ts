@@ -35,12 +35,13 @@ export function useSnapScroll(hero: RefObject<HTMLElement | null>, gallery: RefO
       if (e.deltaY > 0 && atHero()) { e.preventDefault(); go(gallery.current) }
       else if (e.deltaY < 0 && atGalleryTop()) { e.preventDefault(); go(hero.current) }
     }
+    const block = (e: Event) => { if (e.cancelable) e.preventDefault() }
     const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY }
     const onTouchMove = (e: TouchEvent) => {
       const dy = touchY - e.touches[0].clientY // >0 = swipe up
-      if (busy) return e.cancelable && e.preventDefault()
-      if (dy > 20 && atHero()) { e.cancelable && e.preventDefault(); go(gallery.current) }
-      else if (dy < -20 && atGalleryTop()) { e.cancelable && e.preventDefault(); go(hero.current) }
+      if (busy) return block(e)
+      if (dy > 20 && atHero()) { block(e); go(gallery.current) }
+      else if (dy < -20 && atGalleryTop()) { block(e); go(hero.current) }
     }
 
     window.addEventListener(DOM_EVENTS.wheel, onWheel, { passive: false })

@@ -8,3 +8,19 @@
 
 html, body, #root { min-height: 100%; background: var(--color-paper); color: var(--color-ink); }
 body { margin: 0; font-family: var(--font-sans); }
+
+/* Crayon rules: lines overshoot their crossings, tilt slightly and wobble via the #crayon filter. */
+:root { --line: rgb(0 0 0 / 0.45); }
+.rule-h::before, .rule-v::after { content: ''; position: absolute; background: var(--line); filter: url(#crayon); pointer-events: none; }
+.rule-h::before { left: calc(var(--over-l, var(--over, 12px)) * -1); right: calc(var(--over-r, var(--over, 12px)) * -1); bottom: 0; height: 1.5px; transform: rotate(var(--tilt-h, 0deg)); }
+.rule-v::after { top: calc(var(--over-top, var(--over, 12px)) * -1); bottom: calc(var(--over-b, var(--over, 12px)) * -1); right: 0; width: 1.5px; transform: rotate(var(--tilt-v, 0deg)); }
+.rule-v:nth-child(3n+1) { --tilt-v: 0.3deg; --over: 10px; }
+.rule-v:nth-child(3n+2) { --tilt-v: -0.25deg; --over: 16px; }
+.rule-v:nth-child(3n) { --tilt-v: 0.15deg; --over: 13px; }
+.rule-h:nth-child(4n+1) { --tilt-h: -0.2deg; }
+.rule-h:nth-child(4n+2) { --tilt-h: 0.25deg; }
+.rule-h:nth-child(4n+3) { --tilt-h: -0.1deg; }
+.rule-h:nth-child(4n) { --tilt-h: 0.3deg; }
+
+/* Short tick through the header's bottom line, where a gallery line meets it. */
+.rule-stub::after { content: ''; position: absolute; right: 0; top: calc(100% - 10px); width: 1.5px; height: 22px; background: var(--line); filter: url(#crayon); pointer-events: none; }

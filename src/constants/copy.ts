@@ -16,3 +16,5 @@ export const LIGHTBOX_LABELS = {
   next: 'Next photo',
   view: 'View post',
 } as const
+
+export const LOADING_LABEL = 'Loading photo'

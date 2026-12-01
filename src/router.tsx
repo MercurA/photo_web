@@ -4,14 +4,16 @@ import { photos } from './data/photos'
 import About from './pages/About'
 import Homepage from './pages/Homepage'
 
+export function validatePhotoSearch(search: Record<string, unknown>): { [SEARCH_KEYS.photo]?: number } {
+  const i = Number(search[SEARCH_KEYS.photo])
+  return { [SEARCH_KEYS.photo]: Number.isInteger(i) && i >= 0 && i < photos.length ? i : undefined }
+}
+
 const rootRoute = createRootRoute({ component: Outlet })
 const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: ROUTES.home,
   component: Homepage,
   // ?photo=<index> opens the lightbox; anything invalid is ignored.
-  validateSearch: (search: Record<string, unknown>): { [SEARCH_KEYS.photo]?: number } => {
-    const i = Number(search[SEARCH_KEYS.photo])
-    return { [SEARCH_KEYS.photo]: Number.isInteger(i) && i >= 0 && i < photos.length ? i : undefined }
-  },
+  validateSearch: validatePhotoSearch,
 })
 const aboutRoute = createRoute({ getParentRoute: () => rootRoute, path: ROUTES.about, component: About })
 
