@@ -1,10 +1,9 @@
 import { useSyncExternalStore } from 'react'
-import { DOM_EVENTS } from '../../constants/dom'
 import { GRID } from '../../constants/grid'
 
 const subscribe = (notify: () => void) => {
-  window.addEventListener(DOM_EVENTS.resize, notify)
-  return () => window.removeEventListener(DOM_EVENTS.resize, notify)
+  window.addEventListener('resize', notify)
+  return () => window.removeEventListener('resize', notify)
 }
 const useWidth = () => useSyncExternalStore(subscribe, () => window.innerWidth)
 

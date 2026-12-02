@@ -2,7 +2,7 @@
 
 @theme {
   --color-ink: #ffffff;
-  --color-paper: #0a0a0a;
+  --color-paper: #fff;
   --font-sans: "Playfair Display Variable", Georgia, serif;
 }
 
@@ -13,3 +13,23 @@ body { margin: 0; font-family: var(--font-sans); }
 /* Hides the page scrollbar (scrolling still works). */
 html.no-scrollbar { scrollbar-width: none; }
 html.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Amber pointer shown over photos. */
+.cursor-amber { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M4 2v18l5-4.5 3.5 7.5 3-1.4-3.5-7.4H19z' fill='%23fbbf24' stroke='%233b1d0d' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer; }
+
+/* Camera flash: instantly bright, then fades. */
+@keyframes flash { from { opacity: 0.95; } to { opacity: 0; } }
+
+/* Old neon tube switching on: stutters, then holds with a glow. */
+@keyframes neon-on {
+  0%, 6% { opacity: 0; }
+  8% { opacity: 0.9; }
+  12% { opacity: 0.1; }
+  20% { opacity: 0.8; }
+  24% { opacity: 0.2; }
+  34% { opacity: 1; }
+  38% { opacity: 0.35; }
+  46% { opacity: 1; }
+  52% { opacity: 0.7; }
+  60%, 100% { opacity: 1; }
+}
